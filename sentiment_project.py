@@ -7,17 +7,26 @@ def mycleaning(doc):
     return re.sub("[^a-zA-Z ]","",doc).lower()
 
 model=joblib.load("sentiment_model.pkl")
-st.markdown("""
-    <div style="
-        background-color: #D1FAE5;
-        padding: 20px;
-        border-radius: 10px;
-        text-align: center;
-        color: #065F46;
-    ">
-        <h1>Give your review here bitch!!</h1>
-       
-    </div>
+import base64
+
+def get_base64(path):
+    with open(path, "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
+img = get_base64("hai g.jpg")
+
+st.markdown(f"""
+<div style="
+    background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                      url('data:image/jpeg;base64,{img}');
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    padding: 70px 20px;
+    text-align: center;
+    color: white;">
+    <h1 style="color:white;">Give your reviw here bitch!!</h1>
+</div>
 """, unsafe_allow_html=True)
 
 st.sidebar.title("Here, you need this..")
